@@ -1,0 +1,153 @@
+
+<!DOCTYPE html> <!-- Browser ko batata hai ki ye HTML5 document hai -->
+
+<html lang="en"> <!-- HTML document start karta hai -->
+
+<head> <!-- Website ki settings ka section start -->
+
+    <meta charset="UTF-8"> <!-- Characters ko sahi se display karta hai -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Website ko responsive banata hai -->
+
+    <title>Theme Toggle</title> <!-- Browser tab ka title set karta hai -->
+
+    <style> /* CSS code yaha se start hota hai */
+
+        body { /* Website ki body ko select karta hai */
+            margin: 0; /* Default bahar ki spacing hatata hai */
+            font-family: Arial, sans-serif; /* Text ka font set karta hai */
+            background-color: white; /* Default background white rakhta hai */
+            color: black; /* Default text color black rakhta hai */
+            transition: 0.3s; /* Theme change ko smooth banata hai */
+        } /* Body ki styling close */
+
+        body.dark { /* Jab body me dark class hogi tab ye CSS chalegi */
+            background-color: #121212; /* Background ko dark banata hai */
+            color: white; /* Text ka color white banata hai */
+        } /* Dark theme ki styling close */
+
+        header { /* Website ke header ko select karta hai */
+            display: flex; /* Elements ko ek line me rakhta hai */
+            justify-content: flex-end; /* Elements ko right side me rakhta hai */
+            align-items: center; /* Elements ko vertically center karta hai */
+            gap: 12px; /* Elements ke beech distance rakhta hai */
+            padding: 20px; /* Header ke andar spacing deta hai */
+        } /* Header ki styling close */
+
+        main { /* Main content ko select karta hai */
+            text-align: center; /* Text ko center me rakhta hai */
+            margin-top: 150px; /* Content ko upar se neeche lata hai */
+        } /* Main content ki styling close */
+
+        .switch { /* Toggle switch ke container ko select karta hai */
+            position: relative; /* Andar ke elements ki position control karta hai */
+            display: inline-block; /* Width aur height set karne deta hai */
+            width: 54px; /* Switch ki width set karta hai */
+            height: 28px; /* Switch ki height set karta hai */
+        } /* Switch container ki styling close */
+
+        .switch input { /* Switch ke andar checkbox ko select karta hai */
+            opacity: 0; /* Original checkbox ko invisible karta hai */
+            width: 0; /* Checkbox ki width zero karta hai */
+            height: 0; /* Checkbox ki height zero karta hai */
+        } /* Checkbox ki styling close */
+
+        .slider { /* Toggle switch ke background ko select karta hai */
+            position: absolute; /* Slider ki position set karta hai */
+            inset: 0; /* Slider ko poore container me failata hai */
+            background-color: #cccccc; /* Switch ka default color grey rakhta hai */
+            border-radius: 30px; /* Switch ke corners ko round karta hai */
+            cursor: pointer; /* Mouse le jane par hand icon dikhata hai */
+            transition: 0.3s; /* Animation ko smooth banata hai */
+        } /* Slider ki styling close */
+
+        .slider::before { /* Switch ke andar gol button banata hai */
+            content: ""; /* Ek empty visual element create karta hai */
+            position: absolute; /* Gol button ki position set karta hai */
+            width: 22px; /* Gol button ki width set karta hai */
+            height: 22px; /* Gol button ki height set karta hai */
+            left: 3px; /* Button ko left se 3px door rakhta hai */
+            top: 3px; /* Button ko top se 3px door rakhta hai */
+            background-color: white; /* Gol button ka color white rakhta hai */
+            border-radius: 50%; /* Button ko poora gol banata hai */
+            transition: 0.3s; /* Button ki movement smooth banata hai */
+        } /* Gol button ki styling close */
+
+        input:checked + .slider { /* Jab checkbox ON hoga tab ye CSS chalegi */
+            background-color: #666666; /* Switch ka color dark karta hai */
+        } /* Checked slider ki styling close */
+
+        input:checked + .slider::before { /* Checkbox ON hone par gol button select karta hai */
+            transform: translateX(26px); /* Gol button ko right side move karta hai */
+        } /* Button movement ki styling close */
+
+        input:focus-visible + .slider { /* Keyboard se switch select hone par ye CSS chalegi */
+            outline: 2px solid #4285f4; /* Switch ke bahar focus border dikhata hai */
+        } /* Focus ki styling close */
+
+    </style> <!-- CSS code yaha khatam hota hai -->
+
+</head> <!-- Head section close -->
+
+<body> <!-- Website ka visible content start -->
+
+    <header> <!-- Website ka upper section start -->
+
+        <span id="themeText">Light Mode</span> <!-- Current theme ka naam dikhata hai -->
+
+        <label class="switch"> <!-- Toggle switch ka container banata hai -->
+
+            <input type="checkbox" id="themeToggle" aria-label="Dark mode"> <!-- Theme change karne ke liye checkbox banata hai -->
+
+            <span class="slider"></span> <!-- Toggle switch ka visual design dikhata hai -->
+
+        </label> <!-- Toggle switch ka container close -->
+
+    </header> <!-- Header section close -->
+
+    <main> <!-- Website ka main content start -->
+
+        <h1>Hello World!</h1> <!-- Website ki main heading dikhata hai -->
+
+        <p>Welcome to JavaScript Basics.</p> <!-- Ek simple paragraph dikhata hai -->
+
+    </main> <!-- Main content close -->
+
+
+    <script> // JavaScript code yaha se start hota hai
+
+        // HTML se toggle switch ko select karke variable me store karte hain
+        const themeToggle = document.getElementById("themeToggle");
+
+        // HTML se theme ka naam dikhane wala element select karte hain
+        const themeText = document.getElementById("themeText");
+
+        // Toggle switch ki value change hone ka wait karte hain
+        themeToggle.addEventListener("change", function () {
+
+            // Check karte hain ki checkbox ON hai ya nahi
+            if (themeToggle.checked) {
+
+                // Body me dark naam ki CSS class add karte hain
+                document.body.classList.add("dark");
+
+                // Theme ka naam Dark Mode karte hain
+                themeText.textContent = "Dark Mode";
+
+            } else { // Agar checkbox OFF hai to ye code chalega
+
+                // Body se dark naam ki CSS class remove karte hain
+                document.body.classList.remove("dark");
+
+                // Theme ka naam Light Mode karte hain
+                themeText.textContent = "Light Mode";
+
+            } // If-else condition close
+
+        }); // Event listener close
+
+    </script> <!-- JavaScript code yaha khatam hota hai -->
+
+</body> <!-- Body section close -->
+
+</html> <!-- HTML document close -->
